@@ -47,7 +47,7 @@ async function loadTestData() {
     const response = await fetch("data.json");
     const data = await response.json();
     testData = data;
-    console.log("Test data loaded successfully");
+    console.log('Test data loaded successfully:', Object.keys(testData));
   } catch (error) {
     console.error("Error loading test data:", error);
     // Fallback data
