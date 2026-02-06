@@ -25,8 +25,9 @@
       }
     </style>
   </head>
-  <body class="bg-neutral-900">
-    <div class="m-6 lg:m-10 flex justify-between items-center">
+  <body class="bg-neutral-900 min-h-screen font-['Sora']">
+    <!-- Header -->
+    <header class="m-6 lg:m-10 flex justify-between items-center">
       <img
         src="assets/images/logo-small.svg"
         class="block lg:hidden size-8"
@@ -37,7 +38,7 @@
         class="hidden lg:block"
         alt="logo-large"
       />
-      <div class="flex gap-3">
+      <div class="flex gap-3 items-center">
         <img
           src="assets/images/icon-personal-best.svg"
           class="size-8"
@@ -45,34 +46,110 @@
         />
         <div class="flex text-white font-normal text-lg gap-2">
           <h2 class="text-neutral-400">Best:</h2>
-          <h2>92 WPM</h2>
+          <h2 id="personalBest">0 WPM</h2>
         </div>
       </div>
-    </div>
-    <!-- time, wpm and accuracy -->
-    <div class="text-white text-xl m-6 flex items-center">
-      <div>
-        <h1 class="font-normal text-neutral-400">WPM</h1>
-        <h2 class="font-bold">0</h2>
-      </div>
-      <hr class="border-neutral-500 border-2 w-16 rotate-90" />
+    </header>
 
-      <!-- accuracy -->
-      <div>
-        <h1 class="font-normal text-neutral-400">Accuracy</h1>
-        <h2 class="font-bold">100%</h2>
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto px-6 py-8">
+      <!-- Stats Display -->
+      <div class="bg-neutral-800 rounded-2xl p-6 lg:p-8 mb-6">
+        <div class="flex justify-around items-center text-center gap-4">
+          <!-- WPM -->
+          <div class="flex-1">
+            <h3 class="text-neutral-400 text-sm lg:text-base mb-2">WPM</h3>
+            <p class="text-white text-3xl lg:text-4xl font-bold" id="wpmDisplay">0</p>
+          </div>
+          
+          <div class="w-px h-16 bg-neutral-600"></div>
+          
+          <!-- Accuracy -->
+          <div class="flex-1">
+            <h3 class="text-neutral-400 text-sm lg:text-base mb-2">Accuracy</h3>
+            <p class="text-white text-3xl lg:text-4xl font-bold" id="accuracyDisplay">100%</p>
+          </div>
+          
+          <div class="w-px h-16 bg-neutral-600"></div>
+          
+          <!-- Time -->
+          <div class="flex-1">
+            <h3 class="text-neutral-400 text-sm lg:text-base mb-2">Time</h3>
+            <p class="text-white text-3xl lg:text-4xl font-bold" id="timeDisplay">60s</p>
+          </div>
+        </div>
       </div>
-      <hr class="border-neutral-500 border-2 w-16 rotate-90" />
-      <!-- Time -->
-      <div>
-        <h1 class="font-normal text-neutral-400">Time</h1>
-        <h2 class="font-bold">0:60</h2>
+
+      <!-- Difficulty Selection -->
+      <div class="flex gap-4 mb-6 justify-center">
+        <button class="difficulty-btn px-6 py-2 rounded-lg bg-blue-600 text-white font-semibold transition-all hover:bg-blue-700" data-difficulty="easy">Easy</button>
+        <button class="difficulty-btn px-6 py-2 rounded-lg bg-neutral-700 text-white font-semibold transition-all hover:bg-neutral-600" data-difficulty="medium">Medium</button>
+        <button class="difficulty-btn px-6 py-2 rounded-lg bg-neutral-700 text-white font-semibold transition-all hover:bg-neutral-600" data-difficulty="hard">Hard</button>
       </div>
-    </div>
-    <div class="attribution text-white">
+
+      <!-- Typing Area -->
+      <div class="bg-neutral-800 rounded-2xl p-6 lg:p-8 mb-6">
+        <div id="textDisplay" class="text-neutral-300 text-xl lg:text-2xl leading-relaxed mb-6 min-h-[120px] font-mono">
+          Click start or select a difficulty to begin typing...
+        </div>
+        
+        <input 
+          type="text" 
+          id="typingInput" 
+          class="w-full bg-neutral-700 text-white text-xl p-4 rounded-lg border-2 border-neutral-600 focus:border-blue-500 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+          placeholder="Start typing here..."
+          disabled
+        />
+      </div>
+
+      <!-- Controls -->
+      <div class="flex gap-4 justify-center items-center">
+        <button id="startBtn" class="flex items-center gap-2 px-8 py-3 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg transition-all transform hover:scale-105">
+          <span>Start Test</span>
+        </button>
+        <button id="restartBtn" class="flex items-center gap-2 px-8 py-3 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-lg transition-all transform hover:scale-105 hidden">
+          <img src="assets/images/icon-restart.svg" class="size-5" alt="restart" />
+          <span>Restart</span>
+        </button>
+      </div>
+
+      <!-- Results Modal -->
+      <div id="resultsModal" class="hidden fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50">
+        <div class="bg-neutral-800 rounded-2xl p-8 max-w-md w-full mx-4 relative">
+          <img src="assets/images/pattern-confetti.svg" class="absolute top-0 left-0 w-full opacity-10" alt="" />
+          <div class="relative z-10">
+            <h2 class="text-white text-3xl font-bold mb-6 text-center">Test Complete!</h2>
+            <div class="space-y-4 mb-6">
+              <div class="flex justify-between items-center">
+                <span class="text-neutral-400 text-lg">Words Per Minute:</span>
+                <span class="text-white text-2xl font-bold" id="finalWPM">0</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-neutral-400 text-lg">Accuracy:</span>
+                <span class="text-white text-2xl font-bold" id="finalAccuracy">0%</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-neutral-400 text-lg">Characters Typed:</span>
+                <span class="text-white text-2xl font-bold" id="finalChars">0</span>
+              </div>
+              <div id="newPBMessage" class="hidden bg-green-600 text-white p-4 rounded-lg text-center font-bold mt-4">
+                🎉 New Personal Best!
+              </div>
+            </div>
+            <button id="closeResultsBtn" class="w-full px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-all">
+              Start New Test
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="attribution text-white text-center py-6">
       Challenge by
-      <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
-      Coded by <a href="#">Jean Baptise MUGISHA</a>.
-    </div>
+      <a href="https://www.frontendmentor.io?ref=challenge" class="text-blue-400 hover:text-blue-300">Frontend Mentor</a>.
+      Coded by <a href="#" class="text-blue-400 hover:text-blue-300">Jean Baptise MUGISHA</a>.
+    </footer>
+
+    <script src="app.js"></script>
   </body>
 </html>
