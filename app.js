@@ -1,4 +1,7 @@
 // Typing Speed Test Application
+// Version 1.0
+// Measures typing speed (WPM) and accuracy
+
 let testData = {
   easy: [],
   medium: [],
